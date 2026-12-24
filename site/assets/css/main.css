@@ -2478,6 +2478,11 @@
 				width: 100%;
 			}
 
+			.box.alt .image.fit img {
+				aspect-ratio: 16 / 9;
+				object-fit: cover;
+			}
+
 /* List */
 
 	ol {

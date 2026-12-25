@@ -9,13 +9,13 @@ let card2 = document.getElementById('card2');
 let card3 = document.getElementById('card3');
 
 //deck image element
-let backOfCard = '/assets/images/cards/deck.png';
+let backOfCard = '/100devs/Dungeon Forge/assets/images/cards/deck.png';
 //card image elements
-let rightPath = '/assets/images/cards/Right Path.png';
-let deadEnd = '/assets/images/cards/Dead End.png';
-let trap = '/assets/images/cards/Trap.png';
-let monster = '/assets/images/cards/Monster.png';
-let treasure = '/assets/images/cards/Treasure.png';
+let rightPath = '/100devs/Dungeon Forge/assets/images/cards/Right Path.png';
+let deadEnd = '/100devs/Dungeon Forge/assets/images/cards/Dead End.png';
+let trap = '/100devs/Dungeon Forge/assets/images/cards/Trap.png';
+let monster = '/100devs/Dungeon Forge/assets/images/cards/Monster.png';
+let treasure = '/100devs/Dungeon Forge/assets/images/cards/Treasure.png';
 //card array
 let cards = [rightPath, deadEnd, trap, monster, treasure];
 

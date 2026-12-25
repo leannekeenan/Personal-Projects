@@ -22,35 +22,35 @@ kingdomEntry.addEventListener('click', kingdomEntryBackground)
 backgroundMenu.addEventListener('change', select)
 
 function forestBackground() {
-document.body.style.backgroundImage = "url('/assets/images/dungeons/forest at sunset.jpg')";
+document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/forest at sunset.jpg')";
 }
 
 function castleBackground() {
-document.body.style.backgroundImage = "url('/assets/images/dungeons/mysterious castle.jpg')";
+document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/mysterious castle.jpg')";
 }
 
 function swampBackground() {
-    document.body.style.backgroundImage = "url('/assets/images/dungeons/swamptown.jpg')";
+    document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/swamptown.jpg')";
 }
 
 function mountainBackground() {
-document.body.style.backgroundImage = "url('/assets/images/dungeons/mountainside tavern.jpg')";
+document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/mountainside tavern.jpg')";
 }
 
 function skyFortressBackground() {
-    document.body.style.backgroundImage = "url('/assets/images/dungeons/sky fortress.jpg')";
+    document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/sky fortress.jpg')";
 }
 
 function planesBackground() {
-    document.body.style.backgroundImage = "url('/assets/images/dungeons/sun dappled planes.jpg')";
+    document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/sun dappled planes.jpg')";
 }
 
 function undergroundBackground() {
-    document.body.style.backgroundImage = "url('/assets/images/dungeons/underground cavern.jpg')";
+    document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/underground cavern.jpg')";
 }
 
 function kingdomEntryBackground() {
- document.body.style.backgroundImage = "url('/assets/images/dungeons/default.jpg')";
+ document.body.style.backgroundImage = "url('/100devs/Dungeon Forge/assets/images/dungeons/default.jpg')";
 }
 
 function select() {

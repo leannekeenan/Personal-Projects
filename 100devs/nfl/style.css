@@ -1,36 +1,84 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 8px;
+    background: url('/100devs/nfl/football field.png') center / cover fixed;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+}
+
+.date {
+    display: table; /* shrinks to the text, and margin auto centers it */
+    margin: 0 auto 8px;
+    padding: 4px 12px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+}
+
+.date:empty {
+    display: none;
+}
+
+/* one card per game */
 .container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 20px;
+    gap: 8px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto 8px;
+    padding: 8px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
 }
 
+/* equal columns for away and home, so the @ sits dead center */
 .teams {
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
+    gap: clamp(8px, 3vw, 24px);
     width: 100%;
 }
 
-.away, .home {
+.away,
+.home {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    height: 350px; /* Adjust this to set enough height */
+    align-items: center;
+    gap: 8px;
 }
 
 .at-symbol {
-    margin: 0 10px;
-    font-size: 24px;
+    font-size: clamp(20px, 5vw, 36px);
+    font-weight: bold;
+}
+
+select,
+input[type="time"] {
+    max-width: 100%;
+    padding: 6px;
+    font-size: 16px; /* stops iPhones zooming in on tap */
+    text-align: center;
 }
 
 .team-logo {
-    max-width: 300px;
-    height: auto;
-    align-self: center;
+    width: 100%;
+    max-width: 250px;
+    /* half the screen height, minus room for the date, dropdowns, times and spacing */
+    height: clamp(50px, calc(50vh - 140px), 250px);
+    height: clamp(50px, calc(50dvh - 140px), 250px); /* accounts for mobile toolbars */
+    object-fit: contain;
 }
 
-input[type="text"] {
-    width: 100px;
-    padding: 5px;
+/* hides the broken image icon before a team is picked */
+.team-logo[src=""] {
+    visibility: hidden;
 }

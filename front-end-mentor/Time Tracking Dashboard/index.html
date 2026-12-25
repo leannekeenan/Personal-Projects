@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Tracking Dashboard</title>
+    <link rel="shortcut icon" href="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/favicon-32x32.png" type="image/x-icon">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/mobile.css">
+</head>
+<body>
+    <main class="container">
+
+        <div class="user">
+
+            <div class="card">
+
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/image-jeremy.png" alt="user image">
+
+                <div class="user-details">
+                    <span>This is for</span>
+
+                    <h1 class="user-name">Jeremy Robson</h1>
+                </div>
+
+            </div>
+
+            <div class="stat-options">
+
+                <a id="daily" href="">Daily</a>
+                <a id="weekly" href="">Weekly</a>
+                <a id="monthly" href="">Monthly</a>
+
+            </div>
+
+        </div>
+
+        <div class="dashboard">
+            <div class="stat work" id="work">
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-work.svg" alt="">
+
+                <div class="report">
+                    <header>
+                        <span class="stat-type">Work</span>
+                        <a>
+                            <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-ellipsis.svg" alt="ellipsis">
+                        </a>
+                    </header>
+
+                    <div class="data">
+                        <h2 class="time-spent"><span class="current" id="work-hours"></span>hrs</h2>
+
+                        <div class="last-week">
+                            <h4>Last Week - <span class="previous" id="work-hours-lw"></span>hrs</h4>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="stat play" id="play">
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-play.svg" alt="">
+                <div class="report">
+                    <header>
+                        <span class="stat-type">Play</span>
+                        <a><img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-ellipsis.svg" alt="ellipsis"></a>
+                    </header>
+
+                    <div class="data">
+                        <h2 class="time-spent"><span class="current" id="play-hours"></span>hrs</h2>
+
+                        <div class="last-week">
+                            <h4>Last Week - <span class="previous" id="play-hours-lw"></span>hrs</h4>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="stat study" id="study">
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-study.svg" alt="">
+                <div class="report">
+                    <header>
+                        <span class="stat-type">Study</span>
+                        <a><img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-ellipsis.svg" alt="ellipsis"></a>
+                    </header>
+
+                    <div class="data">
+                        <h2 class="time-spent"><span class="current" id="study-hours"></span>hrs</h2>
+
+                        <div class="last-week">
+                            <h4>Last Week - <span class="previous" id="study-hours-lw"></span>hrs</h4>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="stat exercise" id="exercise">
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-exercise.svg" alt="">
+                <div class="report">
+                    <header>
+                        <span class="stat-type">Exercise</span>
+                        <a><img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-ellipsis.svg" alt="ellipsis"></a>
+                    </header>
+
+                    <div class="data">
+                        <h2 class="time-spent"><span class="current" id="exercise-hours"></span>hrs</h2>
+
+                        <div class="last-week">
+                            <h4>Last Week - <span class="previous" id="exercise-hours-lw"></span>hrs</h4>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="stat social" id="social">
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-social.svg" alt="">
+                <div class="report">
+                    <header>
+                        <span class="stat-type">Social</span>
+                        <a><img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-ellipsis.svg" alt="ellipsis"></a>
+                    </header>
+
+                    <div class="data">
+                        <h2 class="time-spent"><span class="current" id="social-hours"></span>hrs</h2>
+
+                        <div class="last-week">
+                            <h4>Last Week - <span class="previous" id="social-hours-lw"></span>hrs</h4>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="stat personal" id="personal">
+                <img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-self-care.svg" alt="">
+                <div class="report">
+                    <header>
+                        <span class="stat-type">Self Care</span>
+                        <a><img src="/time-tracking-dashboard-main/time-tracking-dashboard-main/images/icon-ellipsis.svg" alt="ellipsis"></a>
+                    </header>
+
+                    <div class="data">
+                        <h2 class="time-spent"><span class="current" id="personal-hours"></span>hrs</h2>
+
+                        <div class="last-week">
+                            <h4>Last Week - <span class="previous" id="personal-hours-lw"></span>hrs</h4>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="/script.js"></script>
+</body>
+</html>
+
+

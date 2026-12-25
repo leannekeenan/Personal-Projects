@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Overpass:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Overpass", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 200;
+    font-style: normal;
+}
+
+:root {
+    --orange: hsl(25, 97%, 53%);
+    --white: hsl(0, 0%, 100%);
+    --lightgrey: hsl(217, 12%, 63%);
+    --mediumGrey: hsl(216, 12%, 54%);
+    --darkBlue: hsl(213, 19%, 18%);
+    --veryDarkBlue: hsl(216, 12%, 8%);
+}
+
+body {
+    background: var(--veryDarkBlue);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+h1 {
+    font-weight: 600;
+    color: var(--white);
+}
+
+.container {
+    background: var(--darkBlue);
+    color: var(--lightgrey);
+    width: 80%;
+    height: auto;
+    padding: 1.5rem;
+    max-width: 400px;
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.thank {
+    align-items: center;
+    justify-content: center;
+}
+
+.container > *, .text > * {
+    margin: 1rem 0 .5rem 0;
+}
+
+.text > * {
+    line-height: 1.75rem;
+}
+
+.image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: auto;
+    border-radius: 50%;
+    background: hsla(216, 12%, 54%, 0.1);
+    padding: 18px;
+    margin-top: 0; 
+}
+
+.credit {
+    background: none;
+}
+
+.ratings {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 1rem 0;
+    border: none;
+}
+
+
+.rating {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 50%;
+    background: hsla(0, 0%, 100%, 0.03);
+    border: none;
+    text-align: center;
+    cursor: pointer;
+    height: 50px;
+    width: 50px;
+    color: var(--lightgrey)
+}
+
+.rating:hover {
+    background: var(--lightgrey);
+    color: var(--white);
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--orange);
+    width: 80%;
+    height: 45px;
+    margin: 15px auto;
+    border-radius: 25px;
+    color: var(--white);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: 500;
+}
+
+.btn:hover {
+    background: var(--white);
+    color: var(--orange);
+}
+
+.selected {
+    font-size: 1rem;
+    color: var(--orange);
+    background: hsla(0, 0%, 100%, 0.03);
+    padding: 15px 20px;
+    border-radius: 50px;
+    font-weight: 200;
+    letter-spacing: .05rem;
+}
+
+.text-container {
+    color: var(--white);
+    text-align: center;
+    line-height: 1.76rem;
+    margin: 0 auto
+}
+
+.thank-you {
+    margin: 2rem 0 1rem 0;
+    font-weight: 800;
+}

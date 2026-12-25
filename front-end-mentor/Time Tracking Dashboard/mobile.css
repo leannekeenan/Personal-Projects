@@ -1,0 +1,79 @@
+@media (max-width: 1000px) {
+    .container {
+        width: 100%;
+        margin: 2rem;
+    }
+
+    .user {
+        margin: 0;
+        width: 100%;
+        height: 200px
+    }
+
+    .user .card .user-details h1 {
+        font-size: 2.5rem;
+    }
+
+    .user, .stat-options {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: var(--DarkBlue);
+        border-radius: 15px;
+    }
+
+
+    .card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .card img {
+        width: 100px;
+    }
+
+    .user-details h1{
+        font-weight: 100;
+    }
+
+   
+
+
+    .stat-options {
+      
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-evenly;
+    }
+
+
+    .container {
+        flex-direction: column;
+        width: 90%;
+    }
+
+    .dashboard {
+        display: grid;
+        grid-template-columns: repeat(1, 1fr);
+        grid-template-rows: repeat(6, 1fr);
+        grid-column-gap: 10px;
+        grid-row-gap: 10px;
+        width: 100%;
+    }
+
+    .stat {
+        height: 200px;
+    }
+
+    .stat > img {
+        height: auto;
+        width: 25%;
+        aspect-ratio: 1/1;
+        margin-left: 70%;
+    }
+    
+    .data {
+        display: flex;
+        justify-content: space-between;
+    }
+}

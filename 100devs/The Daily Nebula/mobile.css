@@ -1,0 +1,25 @@
+@media (max-width: 800px) {
+    
+    .intro {
+        padding: 2rem;
+        text-align: center;
+    }
+
+
+
+   .dates {
+    gap: 0
+   }
+
+  
+
+   div.date {
+    padding: 5px 10px
+    }
+    .day {
+        text-align: center;
+        padding: 0;
+        color: rgb(1, 1, 1);
+        
+    }
+}

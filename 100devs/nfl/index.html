@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFL Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <span class="date" id="date"></span>
+    
+    <div class="container" id="game1">
+        <div class="teams">
+            <div class="away">
+                <select name="team" id="awayTeam1" onchange="showLogo('away', 1)">
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+                <img id="awayLogo1" class="team-logo" src="" alt="Away">
+            </div>
+            <span class="at-symbol">@</span>
+            <div class="home">
+                <select name="team" id="homeTeam1" onchange="showLogo('home', 1)">
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+                <img id="homeLogo1" class="team-logo" src="" alt="Home">
+            </div>
+        </div>
+        <div class="time">
+            <input type="time" id="gameTime1" placeholder="Game Time">
+        </div>
+    </div>
+    
+    <div class="container" id="game2">
+        <div class="teams">
+            <div class="away">
+                <select name="team" id="awayTeam2" onchange="showLogo('away', 2)">
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+                <img id="awayLogo2" class="team-logo" src="" alt="Away">
+            </div>
+            <span class="at-symbol">@</span>
+            <div class="home">
+                <select name="team" id="homeTeam2" onchange="showLogo('home', 2)">
+                    <!-- Options will be populated by JavaScript -->
+                </select>
+                <img id="homeLogo2" class="team-logo" src="" alt="Home">
+            </div>
+        </div>
+        <div class="time">
+            <input type="time" id="gameTime2" placeholder="Game Time">
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

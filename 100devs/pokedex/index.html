@@ -1,0 +1,60 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=94a01e04-48f0-480c-92b9-51a5236da739
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon App</title>
+    <link rel="stylesheet" href="/100devs/pokedex/style.css">
+</head>
+<body cz-shortcut-listen="true">
+    
+    <section class="pokedex" id="pokedex">
+        <header class="logo">
+            <img src="/100devs/pokedex/assets/pokeball.png" alt="pokeball" class="logo_img">
+        </header>
+        
+        <h1 class="title">Pokédex</h1>
+        <input type="text" class="user_search">
+        <button class="search_pokemon">search</button>
+        <div class="window">
+            <img src="/100devs/pokedex/assets/pokeball.png" alt="pokemon_image" class="pokemon_image">
+        </div>
+        
+        <div class="pokemon_data">
+            <h2 class="pokemon_name"></h2>
+            <h2 class="pokemon_id"></h2>
+            <h2 class="pokemon_type"></h2>
+
+            <ul class="pokemon_abilities">
+                <h3 class="abilities"></h3>
+            </ul>
+
+            <ul class="pokemon_moves">
+                <h3 class="moves"></h3>
+            </ul> 
+        </div>
+        <button class="clear">clear</button>
+    </section>
+
+    <section class="about">
+        <h2 class="welcome">
+            Welcome to Pallet Town! 
+        </h2>
+
+        <p>
+            The #1 location for pokémon trainers to visit! It looks like Professor Oak has already given you yuor pokédex - Great!  Now lets learn to use it.
+        </p>
+
+        <p>
+            To research a Pokémon, type their name into the Pokédex search bar and click the 'search' button.
+        </p>
+
+        <p>To clear your research, click the 'clear' button.</p>
+        
+    </section>
+
+    <script src="script.js"></script>
+
+</body></html>

@@ -1805,6 +1805,95 @@ input, select, textarea {
 				transform: translateY(7em);
 			}
 
+			/* ---------- Service tiles ---------- */
+.gallery article.service-tile { overflow: hidden; }
+
+.gallery .service-tile .image { position: relative; overflow: hidden; }
+
+.gallery .service-tile .image img {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16/9;
+	object-fit: cover;
+	filter: saturate(0.92) brightness(0.94);
+	transition: transform 0.7s ease;
+}
+
+/* soft tint over the photo */
+.gallery .service-tile .image::after {
+	content: "";
+	position: absolute;
+	top: 0; right: 0; bottom: 0; left: 0;
+	background: linear-gradient(135deg, rgba(70, 95, 110, 0.35), rgba(130, 80, 95, 0.22));
+	mix-blend-mode: multiply;
+	pointer-events: none;
+}
+
+.gallery .service-tile:hover .image img,
+.gallery .service-tile:focus-within .image img { transform: scale(1.06); }
+
+/* the overlay: service name on every tile */
+.gallery .service-label {
+	position: absolute;
+	left: 0; right: 0; bottom: 0;
+	z-index: 2;
+	padding: 3rem 1.6rem 1.3rem;
+	color: #fff;
+	text-align: left;
+	background: linear-gradient(to top, rgba(10, 14, 18, 0.85), rgba(10, 14, 18, 0));
+	pointer-events: none;            /* clicks pass through to the link */
+}
+
+.gallery .service-label h3 {
+	margin: 0;
+	color: #fff;
+	font-size: 1.3em;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
+	text-transform: none;
+}
+
+.gallery .service-label .more {
+	display: block;
+	margin-top: 0.35em;
+	font-size: 0.7em;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	opacity: 0;
+	transform: translateY(0.4em);
+	transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gallery .service-tile:hover .more,
+.gallery .service-tile:focus-within .more { opacity: 0.9; transform: none; }
+
+/* phones and tablets have no hover, so always show the hint */
+@media (hover: none) {
+	.gallery .service-label .more { opacity: 0.9; transform: none; }
+}
+
+/* the detail text stays hidden on the page; the popup reads it */
+.gallery .service-detail { display: none; }
+
+/* ---------- The popup text ---------- */
+.poptrox-popup .caption {
+	box-sizing: border-box;     /* padding now counts inside the width */
+	left: 0;
+	right: 0;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	text-align: left;
+	padding: 1.4em 2em 1.6em;
+	max-height: 50%;
+	overflow-y: auto;
+}
+
+.poptrox-popup .caption h3 { margin: 0 0 0.4em; font-size: 1.25em; }
+.poptrox-popup .caption p { margin: 0 0 0.8em; }
+.poptrox-popup .caption ul { margin: 0 0 0.8em 1.2em; padding: 0; text-align: left; }
+.poptrox-popup .caption .meta { margin: 0; font-size: 0.85em; opacity: 0.8; }
+
 		@media screen and (max-width: 480px) {
 
 			.gallery {

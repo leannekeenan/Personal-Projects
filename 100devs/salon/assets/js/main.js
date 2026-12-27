@@ -109,6 +109,25 @@
 
 		});
 
+		$gallery.poptrox({
+	baseZIndex: 10001,
+	useBodyOverflow: false,
+	usePopupEasyClose: false,
+	overlayColor: '#1f2328',
+	overlayOpacity: 0.65,
+	usePopupDefaultStyling: false,
+	usePopupCaption: true,
+	popupLoaderText: '',
+	windowMargin: 50,
+	usePopupNav: true,
+
+	// NEW: only tile images open the popup, and the caption is the hidden detail block
+	selector: 'a.image',
+	caption: function($a) {
+		return $a.siblings('.service-detail').html() || '';
+	}
+});
+
 	// Section transitions.
 		if (browser.canUse('transition')) {
 

@@ -2333,7 +2333,7 @@ input, select, textarea {
 /* Intro */
 
 	#intro {
-		background: url("/100devs/salon/assets/css/images/salon\ main\ II.jpg");
+		background: url("/100devs/salon/images/salon II.jpg");
 		background-size: cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, bottom center;

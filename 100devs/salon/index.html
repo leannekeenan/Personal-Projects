@@ -26,10 +26,9 @@
 			<section id="intro" class="main style1 dark fullscreen">
 				<div class="content">
 					<header>
-						<h2>Hey.</h2>
+						<h2>Beaute Salon</h2>
 					</header>
-					<p>Welcome to <strong>Big Picture</strong> a responsive site template designed by <a href="https://html5up.net">HTML5 UP</a><br />
-					and released for free under the <a href="https://html5up.net/license">Creative Commons Attribution license</a>.</p>
+					<p>Welcome to Beaute Salon, where beauty meets excellence.</p>
 					<footer>
 						<a href="#one" class="button style2 down">More</a>
 					</footer>
@@ -42,9 +41,7 @@
 					<header>
 						<h2>Who We Are</h2>
 					</header>
-					<p>Lorem ipsum dolor sit amet et sapien sed elementum egestas dolore condimentum.
-					Fusce blandit ultrices sapien, in accumsan orci rhoncus eu. Sed sodales venenatis arcu,
-					id varius justo euismod in. Curabitur egestas consectetur magna.</p>
+					<p></p>
 				</div>
 				<a href="#two" class="button style2 down anchored">Next</a>
 			</section>
@@ -236,7 +233,7 @@
 				<div class="content">
 					<header>
 						<h2>Want to book an appointment?</h2>
-						<p>Lorem ipsum dolor sit amet et sapien sed elementum egestas dolore condimentum.</p>
+						<p>Fill out the form below and we'll get back to you as soon as possible.</p>
 					</header>
 					<div class="box">
 						<form method="post" action="#">
@@ -244,16 +241,16 @@
 								<div class="field half"><input type="text" name="name" placeholder="Name" /></div>
 								<div class="field half"><input type="email" name="email" placeholder="Email" /></div>
 								<div class="field">
-									<select class="field" name="service" placeholder="Service">
-										<option value="">- Services -</option>
-										<option value="cuts">Cuts &amp; Styling</option>
-										<option value="color">Color &amp; Highlights</option>
-										<option value="treatments">Treatments</option>
-										<option value="updos">Updos &amp; Special Occasions</option>
-										<option value="extensions">Extensions</option>
-										<option value="mens">Men&rsquo;s Grooming</option>
-									</select>
-								</div>
+							<label for="service">Services <small>(Ctrl/Cmd-click for multiple)</small></label>
+							<select id="service" name="service[]" multiple size="6">
+								<option value="cuts">Cuts &amp; Styling</option>
+								<option value="color">Color &amp; Highlights</option>
+								<option value="treatments">Treatments</option>
+								<option value="updos">Updos &amp; Special Occasions</option>
+								<option value="extensions">Extensions</option>
+								<option value="mens">Men&rsquo;s Grooming</option>
+							</select>
+							</div>   
 								<div class="field"><textarea name="message" placeholder="Details" rows="6"></textarea></div>
 							</div>
 							<ul class="actions special">

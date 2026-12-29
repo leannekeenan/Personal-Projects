@@ -91,42 +91,32 @@
 				usePopupCaption: true,
 				popupLoaderText: '',
 				windowMargin: 50,
-				usePopupNav: true
+				usePopupNav: true,
+
+				// Only the tile photos open the popup, and the popup caption
+				// is the hidden .service-detail block that sits next to each photo.
+				selector: 'a.image',
+				caption: function($a) {
+					return $a.siblings('.service-detail').html() || '';
+				}
 			});
 
 			// Hack: Adjust margins when 'small' activates.
 				breakpoints.on('>small', function() {
 					$gallery.each(function() {
-						$(this)[0]._poptrox.windowMargin = 50;
+						if (this._poptrox)
+							this._poptrox.windowMargin = 50;
 					});
 				});
 
 				breakpoints.on('<=small', function() {
 					$gallery.each(function() {
-						$(this)[0]._poptrox.windowMargin = 5;
+						if (this._poptrox)
+							this._poptrox.windowMargin = 5;
 					});
 				});
 
 		});
-
-		$gallery.poptrox({
-	baseZIndex: 10001,
-	useBodyOverflow: false,
-	usePopupEasyClose: false,
-	overlayColor: '#1f2328',
-	overlayOpacity: 0.65,
-	usePopupDefaultStyling: false,
-	usePopupCaption: true,
-	popupLoaderText: '',
-	windowMargin: 50,
-	usePopupNav: true,
-
-	// NEW: only tile images open the popup, and the caption is the hidden detail block
-	selector: 'a.image',
-	caption: function($a) {
-		return $a.siblings('.service-detail').html() || '';
-	}
-});
 
 	// Section transitions.
 		if (browser.canUse('transition')) {
@@ -203,10 +193,11 @@
 
 		}
 
-	// stylist transitions
+	// Stylist carousel.
 		(function () {
 			var root = document.querySelector('.stylists');
 			if (!root) return;
+
 			var track = root.querySelector('.stylists-track');
 			var slides = root.querySelectorAll('.stylist-slide');
 			var dotsBox = root.querySelector('.stylists-dots');

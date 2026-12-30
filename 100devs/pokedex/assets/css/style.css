@@ -1,7 +1,80 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
 body {
     box-sizing: border-box;
     padding: 0;
     margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #34495e, #12161f);
+    color: #f1f1f1;
+    font-family: system-ui, sans-serif;
+    text-align: center;
+    
+}
+
+nav {
+    display: flex;
+    justify-content: right;
+    align-items: center;
+    padding: 5px 30px;
+    font-family: 'Press Start 2P', monospace;
+    color: #ffcb05;
+    text-shadow: 3px 3px 0 #2a75bb;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+nav img {
+    width: 40px;
+    height: 40px;
+    margin: 0 10px;
+}
+
+.intro {
+    padding: 20px;
+    padding-top: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.intro h1 {
+    margin: 0 0 10px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 26px;
+    color: #ffcb05;
+    text-shadow: 3px 3px 0 #2a75bb;
+}
+
+.about {
+    width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: auto;
+}
+
+.pokedex-container {
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+   
+}
+
+.footer {
+    padding: 15px;
+    font-size: 12px;
+    color: #aab4c0;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:active {
+    transform: translateY(2px);
 }
 
 
@@ -170,6 +243,10 @@ button {
   flex-shrink: 0;
   display: flex;
   justify-content: space-evenly;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
 .orange-button {
@@ -202,3 +279,21 @@ button {
   background: linear-gradient(to right, #7F100F, #E71D23, #7F100F);
   width: 20px;
 }   
+
+
+footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+
+}
+
+footer span {
+    margin: 0 15px;
+}
+
+footer p a {
+    color: #f5f5f5;
+}

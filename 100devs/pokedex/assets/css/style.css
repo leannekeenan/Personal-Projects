@@ -1,0 +1,12 @@
+body {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+.intro {
+    background-image: url("../images/pokeball.jpg");
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+}

@@ -4,12 +4,7 @@ body {
     margin: 0;
 }
 
-.intro {
-    background-image: url("../images/pokeball.jpg");
-    background-size: cover;
-    background-position: center;
-    height: 100vh;
-}
+
 
 /*pokedex styling*/
 .pokedex-container {
@@ -31,12 +26,12 @@ body {
 }
 
 .camera {
-  background: #306ee2;
-  width: 7%;
+  background: radial-gradient(#306ee2, #484848);
+  background-size: cover;
+  width: 6%;
   height: 4%;
   padding: 10px;
   margin: 10px;
-  border-bottom: 3px solid black;
   border-radius: 50%;
 }
 
@@ -85,11 +80,25 @@ body {
 }
 
 .pokemon-info {
-    min-height: 200px;
+    height: 200px;
+    justify-content: safe center;
     width: 75%;
     margin: auto;
     margin-top: 65px;
     background: #484848;
+    color: #eeeaea;
+    font-size: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-y: auto;
+    text-transform: capitalize;
+}
+
+.pokemon-info ul {
+    list-style: none;
+    padding: 0;
 }
 
 .blue-buttons {
@@ -104,6 +113,7 @@ body {
 button {
     font-size: 10px;
     text-align: center;
+    cursor: pointer;
 }
 
 

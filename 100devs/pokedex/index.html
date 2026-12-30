@@ -26,6 +26,7 @@
         <div class="pokedex-container">
             
             <div class="left-container">
+
                 <div class="camera"></div>
                 
                 <div class="pokedex-screen">
@@ -33,48 +34,58 @@
                 </div>
                 
                 <div class="search-container">
-                    <input type="text" id="searchInput" placeholder="Search Pokémon by name or ID...">
-                    <button id="searchButton">Search</button>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search Pokémon by name or ID...">
+                    <button class="search-button" id="searchButton">Search</button>
                 </div>
             </div>
-            
+
             <div class="hinge"></div>
         
 
             <div class="right-container">
                 
                 <div class="pokemon-info" id="pokemonInfo"></div>
+                
                 <div class="blue-buttons">
                     <div class="row-one">
-                        <button class="name" id="pokemon-name">Name</button>
-                        <button class="type" id="pokemon-type">Type</button>
-                        <button class="evolution-stage" id="pokemon-evolution-stage">Evolution Stage</button>
-                        <button class="size" id="pokemon-size">Size</button>
-                        <button class="hit-points" id="pokemon-hit-points">Hit Points</button>
+                        <button class="blue-button name" id="pokemon-name">Name</button>
+                        <button class="blue-button type" id="pokemon-type">Type</button>
+                        <button class="blue-button evolution-stage" id="pokemon-evolution-stage">Evolution Stage</button>
+                        <button class="blue-button size" id="pokemon-size">Size</button>
+                        <button class="blue-button hit-points" id="pokemon-hit-points">Hit Points</button>
                     </div>
                     <div class="row-two">
-                        <button class="attack" id="pokemon-attack">Attack</button>
-                        <button class="defense" id="pokemon-defense">Defense</button>
-                        <button class="special-attack" id="pokemon-special-attack">Special Attack</button>
-                        <button class="special-defense" id="pokemon-special-defense">Special Defense</button>
-                        <button class="speed" id="pokemon-speed">Speed</button>
+                        <button class="blue-button attack" id="pokemon-attack">Attack</button>
+                        <button class="blue-button defense" id="pokemon-defense">Defense</button>
+                        <button class="blue-button special-attack" id="pokemon-special-attack">Special Attack</button>
+                        <button class="blue-button special-defense" id="pokemon-special-defense">Special Defense</button>
+                        <button class="blue-button speed" id="pokemon-speed">Speed</button>
                     </div>
                 </div>
 
                 <div class="grey-buttons">
-                    <button class="weakness" id="pokemon-weakness">Weakness</button>
-                    <button class="resistance" id="pokemon-resistance">Resistance</button>
-                    <button class="retreat-cost" id="pokemon-retreat-cost">Retreat Cost</button>
+                    <div>
+                        <button class="grey-button weakness" id="pokemon-weakness">Weak</button>
+                    <button class="grey-button resistance" id="pokemon-resistance">Resist</button>
+                    <button class="grey-button retreat-cost" id="pokemon-retreat-cost">Retreat Cost</button>
+                    </div>
+                     <div class="orange-buttons">
+                        <button class="orange-button rareity" id="pokemon-rarity">Rarity</button>
+                    </div>
                 </div>
 
-                <div class="orange-button">
-                    <button class="rareity" id="pokemon-rarity">Rarity</button>
+                <div class="decor">
+                    <div class="line"></div>
+                    <div class="line"></div>
+                    <div class="line"></div>
                 </div>
             </div>
         </div>
     </div>
     
-  
+  <footer class="footer">
+    <p class="footer-text">© 2024 Pokémon App. All rights reserved.</p>
+  </footer>
 
     <script src="script.js"></script>
 

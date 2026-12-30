@@ -2213,7 +2213,7 @@ input, select, textarea {
 			}
 
 			.main.fullscreen {
-				height: auto !important;
+				height: 100vh !important;
 			}
 
 			.main.style1 {
@@ -2348,17 +2348,18 @@ input, select, textarea {
 /* Intro */
 
 	#intro {
-		background: url("/100devs/salon/images/salon II.jpg");
+		background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../../images/salon III.jpg");
 		background-size: cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, bottom center;
 		background-repeat: repeat, no-repeat;
+		height: 100vh;
 	}
 
 /* One */
 
 	#one {
-		background: url("/100devs/salon/images/salon\ main.jpg"), url("../../images/one.jpg");
+		background: url("../../images/salon II.jpg");
 		background-size: cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, center center;
@@ -2367,8 +2368,8 @@ input, select, textarea {
 /* Two */
 
 	#two {
-		background: url("images/overlay.png"), url("../../images/two.jpg");
-		background-size: 256px 256px, cover;
+		background: url("../../images/salon.jpg");
+		background-size: cover;
 		background-attachment: fixed, fixed;
 		background-position: top left, center center;
 		position: relative; 

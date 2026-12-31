@@ -2355,6 +2355,13 @@
 					border-radius: 6px 6px 0 0;
 				}
 
+				.visit {
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					margin: auto;
+				}
+
 			.box .image.featured:last-child {
 				border-radius: 0 0 6px 6px;
 				margin-bottom: -3em;

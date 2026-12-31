@@ -17,7 +17,6 @@ body {
 
 nav {
     display: flex;
-    justify-content: right;
     align-items: center;
     padding: 5px 30px;
     font-family: 'Press Start 2P', monospace;
@@ -25,6 +24,10 @@ nav {
     text-shadow: 3px 3px 0 #2a75bb;
     font-size: 12px;
     margin: 15px 0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 10;
 }
 
 nav img {

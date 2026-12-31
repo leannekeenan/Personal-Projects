@@ -31,7 +31,11 @@ function say(m){
 
 function start(){
     goal=+$('goal').value;const m={
-        'Right Path':goal,'Dead End':6,'Monster':8,'Treasure':6,'Trap':6
+        'Right Path':goal,
+        'Dead End':6,
+        'Monster':8,
+        'Treasure':6,
+        'Trap':6
     };
     deck=shuffle(Object.entries(m).flatMap(([t,n])=>Array(n).fill(t)));river=[];discard=[];found=0;monsters=0;pick=null;over=false;deal();say('Roll initiative, then choose a card.')
 }
@@ -74,10 +78,11 @@ function btn(p,label,fn,cls,off){
 }
 function render(){
     $('river').innerHTML='';$('acts').innerHTML='';
-    river.forEach(
-        (c,i)=>btn('river',c.up?c.t:'?',
-        ()=>flip(i),'card'+(c.up?' up':''),c.up||over||!!pick)
-    );
+    river.forEach((c,i)=>
+        btn('river',c.up?c.t:'?',
+            ()=>flip(i),'card'+(c.up?' up '+c.t.toLowerCase().replace(' ','-'):''),
+            c.up||over||!!pick
+        ));
     if(pick)pick.forEach(
         (t,i)=>btn('acts','Bottom: '+t,()=>{deck.unshift(t);
             pick.splice(i,1);deck.push(...pick.reverse());

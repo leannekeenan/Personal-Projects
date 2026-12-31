@@ -735,17 +735,27 @@ input, select, textarea {
 			padding-left: 0.25em;
 		}
 
-	ul {
+	#menu ul {
 		list-style: none;
 		margin: 0 0 2rem 0;
 		padding-left: 1em;
 	}
 
+
 		ul li {
-			padding-left: 0.5em;
+			
 			display: flex;
 			flex-direction: row;
 			justify-content: space-between;
+		}
+
+		#menu ul li {
+			padding-left: 0.5em;
+		}
+
+		#events ul li {
+			padding-left: 0;
+			margin-bottom: 1em;
 		}
 
 		ul.alt {
@@ -776,6 +786,19 @@ input, select, textarea {
 		dl dd {
 			margin-left: 2rem;
 		}
+
+	#event-image, #event-details {
+		width: 50%;
+	}
+
+	#event-image img {
+		width: 250px;
+		height: 100%
+	}
+
+
+
+	
 
 /* Actions */
 
@@ -898,6 +921,8 @@ input, select, textarea {
 						}
 
 		}
+
+	
 
 /* Icons */
 

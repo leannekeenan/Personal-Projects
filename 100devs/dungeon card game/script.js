@@ -49,17 +49,49 @@ if(c.t=='Monster'){
 }
 say(c.t+'. '+m)}
 const acts={
-    'Forge a Path':()=>{deck.push('Right Path','Right Path');shuffle(deck);return 'Added 2 Right Path cards.'
+    'Forge a Path':()=>{
+        deck.push('Right Path','Right Path');shuffle(deck);return 'Added 2 Right Path cards.'
     },
-'Scout Ahead':()=>{add(1);return 'Added a card to the river.'},
-'It’s Elementary':()=>{pick=[draw(),draw(),draw()].filter(Boolean);return 'Choose one card to move to the bottom.'},
-'Careful Consideration':()=>{add(2);return 'Added 2 cards to the river.'},
-'Boost Morale':()=>{let i=deck.indexOf('Dead End');if(i<0)return 'No Dead End left in the deck.';deck.splice(i,1);return 'Removed a Dead End.'}};
-function btn(p,label,fn,cls,off){const e=document.createElement('button');e.textContent=label;e.className=cls;e.disabled=off;e.onclick=fn;$(p).append(e)}
-function render(){$('river').innerHTML='';$('acts').innerHTML='';
-river.forEach((c,i)=>btn('river',c.up?c.t:'?',()=>flip(i),'card'+(c.up?' up':''),c.up||over||!!pick));
-if(pick)pick.forEach((t,i)=>btn('acts','Bottom: '+t,()=>{deck.unshift(t);pick.splice(i,1);deck.push(...pick.reverse());pick=null;say('Moved '+t+' to the bottom.')},'b'));
-else if(!over){Object.keys(acts).forEach(a=>btn('acts',a,()=>{used.push(a);say(acts[a]())},'b',used.includes(a)));
-if(river.every(c=>c.up))btn('acts','Deal a new river',deal,'b go')}
-$('stats').textContent=`Deck: ${deck.length} | Discard: ${discard.length} | Right Path: ${found} of ${goal}`}
+    'Scout Ahead':()=>{
+        add(1);return 'Added a card to the river.'
+    },
+    'It’s Elementary':()=>{
+        pick=[draw(),draw(),draw()].filter(Boolean);return 'Choose one card to move to the bottom.'
+    },
+    'Careful Consideration':()=>{
+        add(2);return 'Added 2 cards to the river.'
+    },
+    'Boost Morale':()=>{
+        let i=deck.indexOf('Dead End');
+        if(i<0)return 'No Dead End left in the deck.';
+        deck.splice(i,1);return 'Removed a Dead End.'
+    }
+};
+function btn(p,label,fn,cls,off){
+    const e=document.createElement('button');
+    e.textContent=label;e.className=cls;
+    e.disabled=off;e.onclick=fn;$(p).append(e)
+}
+function render(){
+    $('river').innerHTML='';$('acts').innerHTML='';
+    river.forEach(
+        (c,i)=>btn('river',c.up?c.t:'?',
+        ()=>flip(i),'card'+(c.up?' up':''),c.up||over||!!pick)
+    );
+    if(pick)pick.forEach(
+        (t,i)=>btn('acts','Bottom: '+t,()=>{deck.unshift(t);
+            pick.splice(i,1);deck.push(...pick.reverse());
+            pick=null;say('Moved '+t+' to the bottom.')},'b')
+        );
+    else if(!over){
+        Object.keys(acts).forEach(
+            a=>btn('acts',a,()=>{used.push(a);
+                say(acts[a]())},'b',used.includes(a))
+            );
+        if(river.every(c=>c.up))btn('acts','Deal a new river',deal,'b go')
+    }
+    $('stats').textContent=`Deck: ${deck.length} | 
+    Discard: ${discard.length} | 
+    Right Path: ${found} of ${goal}`
+}
 start()

@@ -1675,6 +1675,10 @@ input, select, textarea {
 			text-transform: uppercase;
 		}
 
+		#footer p {
+			margin: 3rem;
+		}
+
 		body.is-article-visible #footer {
 			-moz-transform: scale(0.95);
 			-webkit-transform: scale(0.95);
@@ -1690,3 +1694,4 @@ input, select, textarea {
 		body.is-preload #footer {
 			opacity: 0;
 		}
+

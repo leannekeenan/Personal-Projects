@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
+import bcrypt from 'bcryptjs';
+import User from './models/User.js';
 
 const app = express();
 app.use(express.json());

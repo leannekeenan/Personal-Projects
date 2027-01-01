@@ -33,7 +33,7 @@
   
 
 ## 📥 Clone This Repository  
-Want to explore the code behind this portfolio? Follow these steps:  
+Want to explore the code behind this app? Follow these steps:  
 
 ```bash
 git clone https://github.com/leannekeenan/CLIP.git  

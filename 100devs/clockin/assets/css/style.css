@@ -1,0 +1,79 @@
+:root {
+  --navy: #2b2d42;
+  --gray: #8d99ae;
+  --yellow: #f8f32b;
+  --white: #f5f5f5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font: 1rem/1.5 system-ui, sans-serif;
+  background: var(--white);
+  color: var(--navy);
+}
+
+header, nav {
+  display: flex;
+  justify-content: space-between;
+  background: var(--navy);
+  padding: 1rem;
+}
+
+header a, nav a { color: var(--white); text-decoration: none; }
+.logo { font-weight: 800; letter-spacing: .1em; }
+
+nav { position: fixed; bottom: 0; width: 100%; justify-content: space-around; }
+nav a[aria-current] { color: var(--yellow); border-bottom: 2px solid; }
+
+main { max-width: 32rem; margin: 0 auto; padding: 1rem 1rem 6rem; }
+h1 { line-height: 1.15; }
+
+form { display: grid; gap: .5rem; }
+
+input:not([type="checkbox"], [type="radio"]), select, canvas {
+  width: 100%;
+  min-height: 3rem;
+  padding: .5rem;
+  font: inherit;
+  border: 1px solid var(--gray);
+  border-radius: 6px;
+  background: white;
+}
+
+canvas { height: 8rem; touch-action: none; }
+
+button, .button {
+  display: block;
+  min-height: 3rem;
+  margin-top: .5rem;
+  padding: .75rem;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: var(--white);
+  background: var(--navy);
+  border: 2px solid var(--navy);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.secondary { background: transparent; color: var(--navy); }
+
+:focus-visible { outline: 3px solid var(--navy); box-shadow: 0 0 0 6px var(--yellow); }
+
+fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.grid button { margin: 0; }
+.wide { grid-column: 1 / -1; }
+.check { display: flex; gap: .5rem; align-items: center; min-height: 2.75rem; }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .75rem .25rem; text-align: left; border-bottom: 1px solid var(--gray); }
+
+section { padding-top: 2rem; }
+article { text-align: center; padding: 1rem 0; }
+article img { width: 6rem; height: auto; }
+footer { text-align: center; padding: 1rem; }

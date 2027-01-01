@@ -4,7 +4,7 @@
 
 # CLIP (Comprehensive Login Portal)
 
-![App Screenshot](https://https://imgur.com/a/WhDz2EY.png)  
+![App Screenshot](https://imgur.com/FsQOGal.png)  
 
 ## 🚀 About the Project 
  I developed an app that officers working at the Facebook Campud in Mello PArk could use anywhere on campus to clock in to their shift without having to hunt down a lead for the sign in clipboard. Officers could also use the app to submit time off requests, and see where and how they spent on site, off site, in trainings, meetings and more. 

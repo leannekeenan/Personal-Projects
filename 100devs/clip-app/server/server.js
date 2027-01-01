@@ -2,10 +2,13 @@ import 'dotenv/config';
 import express from 'express';
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
+import jwt from 'jsonwebtoken';
+import cookieParser from 'cookie-parser';
 import User from './models/User.js';
 
 const app = express();
 app.use(express.json());
+app.use(cookieParser());
 
 app.get('/api/health', (req, res) => {
   res.json({ database: mongoose.connection.readyState === 1 });
@@ -31,6 +34,31 @@ app.post('/api/signup', async (req, res) => {
     console.error(error);
     res.status(500).json({ error: 'Something went wrong.' });
   }
+});
+
+app.post('/api/login', async (req, res) => {
+  const { email, password } = req.body ?? {};
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ error: 'Enter your email and password.' });
+  }
+
+  const user = await User.findOne({ email: email.trim().toLowerCase() });
+  if (!user || !(await bcrypt.compare(password, user.passwordHash))) {
+    return res.status(401).json({ error: 'Email or password is incorrect.' });
+  }
+
+  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: '12h' });
+  res.cookie('token', token, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 12 * 60 * 60 * 1000,
+  });
+  res.json({ firstName: user.firstName });
+});
+
+app.post('/api/logout', (req, res) => {
+  res.clearCookie('token').json({ message: 'Logged out.' });
 });
 
 try {

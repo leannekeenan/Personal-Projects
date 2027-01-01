@@ -1,12 +1,16 @@
-fetch("https://api.nasa.gov/planetary/apod?api_key=hZ7NOTCBoWdhjN98rrFroBgKPBczMQsD9Ol60StZ")
-.then(res => res.json())
-.then(data => {
-    console.log(data);
-    document.querySelector('.date').innerText = new Date().toDateString();
-    document.querySelector('h2').innerText = data.title;
-    document.querySelector('.description').innerText = data.explanation;
+fetch("https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=1")
+.then(res => {
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+})
+.then(([data]) => {   // it's a list now, so grab the first entry
+    const plain = html => new DOMParser().parseFromString(html, 'text/html').body.textContent;
 
-    // Set the background image of the body
-    document.querySelector('body').style.backgroundImage = `url(${data.url})`;
+    document.querySelector('.date').innerText = new Date().toDateString();
+    document.querySelector('h2').innerText = plain(data.title);
+    document.querySelector('.description').innerText = plain(data.explanation);
+
+    // the image is in hdurl now, not url
+    document.body.style.backgroundImage = `url("${data.hdurl}")`;
 })
 .catch(error => console.error('Error:', error));

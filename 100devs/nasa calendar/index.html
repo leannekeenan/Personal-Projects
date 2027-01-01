@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Nebula</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500&family=Karla:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>The Daily Nebula</h1>
+<p>Daily photos of our universe, powered by NASA</p>
+</header>
+<nav>
+<button id="prev" aria-label="Previous month">‹</button>
+<h2 id="month"></h2>
+<button id="next" aria-label="Next month">›</button>
+</nav>
+<p id="status" role="status"></p>
+<div class="grid" id="grid"></div>
+</main>
+<dialog id="viewer">
+<form method="dialog"><button>Close</button></form>
+<div id="detail"></div>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>

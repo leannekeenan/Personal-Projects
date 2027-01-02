@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 
 export default function Login() {
   const [message, setMessage] = useState('');
+  const navigate = useNavigate();
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -14,7 +15,8 @@ export default function Login() {
         body,
       });
       const data = await res.json();
-      setMessage(res.ok ? `Welcome, ${data.firstName}!` : data.error);
+      if (res.ok) navigate('/clock');
+      else setMessage(data.error);
     } catch {
       setMessage('Could not reach the server.');
     }

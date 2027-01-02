@@ -99,6 +99,16 @@ app.post('/api/entries', requireUser, async (req, res) => {
   }
 });
 
+app.get('/api/hours', requireUser, async (req, res) => {
+  const since = new Date(req.query.since);
+  if (Number.isNaN(since.getTime())) return res.status(400).json({ error: 'Bad date.' });
+
+  // the last tap before this period may still be running when it starts
+  const before = await Entry.findOne({ user: req.userId, at: { $lt: since } }).sort({ at: -1 });
+  const after = await Entry.find({ user: req.userId, at: { $gte: since } }).sort({ at: 1 });
+  res.json(before ? [before, ...after] : after);
+});
+
 try {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('Connected to MongoDB');

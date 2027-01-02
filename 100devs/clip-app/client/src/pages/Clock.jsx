@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+
 
 const activities = ['Patrol', 'Meeting', 'Event', 'Training', 'Break', 'Lunch'];
 const campuses = ['Bayfront', 'Chilco', 'Classic', 'Gateway', 'Willow', 'Events'];
@@ -104,6 +105,7 @@ export default function Clock() {
           </tbody>
         </table>
       </div>
+      <p><Link to="/hours">My Hours</Link></p>
       <button className="secondary" onClick={logOut}>Log out</button>
     </main>
   );

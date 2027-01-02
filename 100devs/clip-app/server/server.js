@@ -61,6 +61,17 @@ app.post('/api/logout', (req, res) => {
   res.clearCookie('token').json({ message: 'Logged out.' });
 });
 
+app.get('/api/me', async (req, res) => {
+  try {
+    const { id } = jwt.verify(req.cookies.token, process.env.JWT_SECRET);
+    const user = await User.findById(id);
+    if (!user) return res.status(401).json({ error: 'Please log in.' });
+    res.json({ firstName: user.firstName });
+  } catch {
+    res.status(401).json({ error: 'Please log in.' });
+  }
+});
+
 try {
   await mongoose.connect(process.env.MONGO_URI);
   console.log('Connected to MongoDB');

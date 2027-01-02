@@ -30,13 +30,13 @@ function totals(blocks, from) {
 }
 
 function format(ms = 0) {
+  if (ms > 0 && ms < 60000) return '<1m';
   const minutes = Math.floor(ms / 60000);
   return `${Math.floor(minutes / 60)}h ${minutes % 60}m`;
 }
 
-function when(date) {
-  return date.toLocaleString([], { month: 'numeric', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-}
+const day = (date) => date.toLocaleDateString([], { month: 'numeric', day: 'numeric' });
+const time = (date) => date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 
 export default function Hours() {
   const [data, setData] = useState(null);
@@ -44,9 +44,9 @@ export default function Hours() {
 
   useEffect(() => {
     const now = new Date();
-    const day = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const week = new Date(day);
-    week.setDate(day.getDate() - day.getDay()); // Sunday
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const week = new Date(today);
+    week.setDate(today.getDate() - today.getDay()); // Sunday
     const month = new Date(now.getFullYear(), now.getMonth(), 1);
     const since = week < month ? week : month;
 
@@ -56,7 +56,7 @@ export default function Hours() {
         const blocks = toBlocks(entries, now);
         setData({
           log: blocks.filter((block) => block.end > since).reverse(),
-          columns: [day, week, month].map((from) => totals(blocks, from)),
+          columns: [today, week, month].map((from) => totals(blocks, from)),
         });
       })
       .catch(() => navigate('/login'));
@@ -67,6 +67,7 @@ export default function Hours() {
   const { log, columns } = data;
   const startRows = [...new Set(columns.flatMap((sums) => Object.keys(sums)))]
     .filter((key) => key.startsWith('Start Shift'));
+  const rows = [...startRows, ...activities].filter((a) => columns.some((sums) => sums[a]));
 
   return (
     <main>
@@ -76,15 +77,19 @@ export default function Hours() {
       <div className="table-scroll" tabIndex={0}>
         <table>
           <thead>
-            <tr><th>Activity</th><th>Campus</th><th>Start</th><th>End</th><th>Duration</th></tr>
+            <tr><th>Date</th><th>Activity</th><th>Campus</th><th>Start</th><th>End</th><th>Duration</th></tr>
           </thead>
           <tbody>
             {log.map((block) => (
               <tr key={block.id}>
+                <td>{day(block.start)}</td>
                 <td>{block.activity}</td>
                 <td>{block.campus}</td>
-                <td>{when(block.start)}</td>
-                <td>{block.ongoing ? 'Now' : when(block.end)}</td>
+                <td>{time(block.start)}</td>
+                <td>
+                  {block.ongoing ? 'Now' : time(block.end)}
+                  {!block.ongoing && day(block.end) !== day(block.start) && ` (${day(block.end)})`}
+                </td>
                 <td>{format(block.end - block.start)}</td>
               </tr>
             ))}
@@ -100,10 +105,10 @@ export default function Hours() {
           </thead>
           <tbody>
             <tr>
-              <th scope="row">Total worked</th>
+              <th scope="row">Total worked (excludes lunch)</th>
               {columns.map((sums, i) => <td key={i}><strong>{format(sums.total)}</strong></td>)}
             </tr>
-            {[...startRows, ...activities].map((a) => (
+            {rows.map((a) => (
               <tr key={a}>
                 <th scope="row">{a}</th>
                 {columns.map((sums, i) => <td key={i}>{format(sums[a])}</td>)}

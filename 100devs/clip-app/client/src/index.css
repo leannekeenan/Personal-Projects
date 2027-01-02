@@ -73,6 +73,17 @@ fieldset { border: 0; padding: 0; margin: 0 0 1rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .75rem .25rem; text-align: left; border-bottom: 1px solid var(--gray); }
 
+.table-scroll {
+  max-height: 33.7rem; /* header plus about 10 rows */
+  overflow-y: auto;
+}
+
+.table-scroll th {
+  position: sticky;
+  top: 0;
+  background: var(--white);
+}
+
 section { padding-top: 2rem; }
 article { text-align: center; padding: 1rem 0; }
 article img { width: 6rem; height: auto; }

@@ -83,12 +83,9 @@ function requireUser(req, res, next) {
 }
 
 app.get('/api/entries', requireUser, async (req, res) => {
-  const since = new Date(req.query.since);
-  if (Number.isNaN(since.getTime())) return res.status(400).json({ error: 'Bad date.' });
-
-  const latest = await Entry.findOne({ user: req.userId }).sort({ at: -1 });
-  const today = await Entry.find({ user: req.userId, at: { $gte: since } }).sort({ at: -1 });
-  res.json({ current: latest?.activity ?? 'Off', today });
+  // "today" holds recent history, newest first
+  const today = await Entry.find({ user: req.userId }).sort({ at: -1 }).limit(100);
+  res.json({ current: today[0]?.activity ?? 'Off', today });
 });
 
 app.post('/api/entries', requireUser, async (req, res) => {

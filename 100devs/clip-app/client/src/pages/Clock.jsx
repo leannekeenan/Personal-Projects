@@ -82,26 +82,28 @@ export default function Clock() {
       </div>
       <p role="alert">{message}</p>
       <h2>Attendance Record</h2>
+      <div className="table-scroll" tabIndex={0}>
       <table>
-  <thead>
-    <tr>
-      <th>Date</th>
-      <th>Time</th>
-      <th>Activity</th>
-      <th>Campus</th>
-    </tr>
-  </thead>
-  <tbody>
-    {today.map((entry) => (
-      <tr key={entry._id}>
-        <td>{new Date(entry.at).toLocaleDateString()}</td>
-        <td>{new Date(entry.at).toLocaleTimeString()}</td>
-        <td>{entry.activity === 'Off' ? 'Ended shift' : entry.activity}</td>
-        <td>{entry.campus}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Activity</th>
+            <th>Campus</th>
+          </tr>
+        </thead>
+        <tbody>
+          {today.map((entry) => (
+            <tr key={entry._id}>
+              <td>{new Date(entry.at).toLocaleDateString()}</td>
+              <td>{new Date(entry.at).toLocaleTimeString()}</td>
+              <td>{entry.activity === 'Off' ? 'Ended shift' : entry.activity}</td>
+              <td>{entry.campus}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      </div>
       <button className="secondary" onClick={logOut}>Log out</button>
     </main>
   );

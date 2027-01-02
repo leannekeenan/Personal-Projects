@@ -2,19 +2,37 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 
 const activities = ['Patrol', 'Meeting', 'Event', 'Training', 'Break', 'Lunch'];
+const SECOND_LUNCH_PAID_AFTER = 10 * 60 * 60 * 1000; // 10 hours
 
 // Turn each tap into a block of time that ends at the next tap
 function toBlocks(entries, now) {
-  return entries
-    .map((entry, i) => ({
-      id: entry._id,
-      activity: entry.activity,
-      campus: entry.campus,
-      start: new Date(entry.at),
-      end: entries[i + 1] ? new Date(entries[i + 1].at) : now,
-      ongoing: !entries[i + 1],
-    }))
+  let shift = 0;
+  const blocks = entries
+    .map((entry, i) => {
+      if (entry.activity === 'Start Shift' || entries[i - 1]?.activity === 'Off') shift += 1;
+      return {
+        id: entry._id,
+        shift,
+        activity: entry.activity,
+        campus: entry.campus,
+        start: new Date(entry.at),
+        end: entries[i + 1] ? new Date(entries[i + 1].at) : now,
+        ongoing: !entries[i + 1],
+      };
+    })
     .filter((block) => block.activity !== 'Off');
+
+  const worked = {};
+  blocks.forEach((b) => {
+    if (b.activity !== 'Lunch') worked[b.shift] = (worked[b.shift] ?? 0) + (b.end - b.start);
+  });
+
+  const lunches = {};
+  return blocks.map((b) => {
+    if (b.activity !== 'Lunch') return { ...b, paid: true };
+    lunches[b.shift] = (lunches[b.shift] ?? 0) + 1;
+    return { ...b, paid: lunches[b.shift] === 2 && worked[b.shift] > SECOND_LUNCH_PAID_AFTER };
+  });
 }
 
 function totals(blocks, from) {
@@ -24,7 +42,7 @@ function totals(blocks, from) {
     if (ms <= 0) return;
     const key = block.activity === 'Start Shift' ? `Start Shift (${block.campus})` : block.activity;
     sums[key] = (sums[key] ?? 0) + ms;
-    if (block.activity !== 'Lunch') sums.total += ms;
+    if (block.paid) sums.total += ms;
   });
   return sums;
 }
@@ -49,8 +67,10 @@ export default function Hours() {
     week.setDate(today.getDate() - today.getDay()); // Sunday
     const month = new Date(now.getFullYear(), now.getMonth(), 1);
     const since = week < month ? week : month;
+    // Go back 2 extra days so a shift already in progress is counted whole
+    const fetchFrom = new Date(since.getTime() - 48 * 60 * 60 * 1000);
 
-    fetch(`/api/hours?since=${since.toISOString()}`)
+    fetch(`/api/hours?since=${fetchFrom.toISOString()}`)
       .then((res) => (res.ok ? res.json() : Promise.reject()))
       .then((entries) => {
         const blocks = toBlocks(entries, now);
@@ -83,7 +103,10 @@ export default function Hours() {
             {log.map((block) => (
               <tr key={block.id}>
                 <td>{day(block.start)}</td>
-                <td>{block.activity}</td>
+                <td>
+                  {block.activity}
+                  {block.activity === 'Lunch' && (block.paid ? ' (paid)' : ' (unpaid)')}
+                </td>
                 <td>{block.campus}</td>
                 <td>{time(block.start)}</td>
                 <td>
@@ -104,10 +127,6 @@ export default function Hours() {
             <tr><th>Activity</th><th>Today</th><th>Week</th><th>Month</th></tr>
           </thead>
           <tbody>
-            <tr>
-              <th scope="row">Total worked (excludes lunch)</th>
-              {columns.map((sums, i) => <td key={i}><strong>{format(sums.total)}</strong></td>)}
-            </tr>
             {rows.map((a) => (
               <tr key={a}>
                 <th scope="row">{a}</th>
@@ -115,6 +134,12 @@ export default function Hours() {
               </tr>
             ))}
           </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total paid hours</th>
+              {columns.map((sums, i) => <td key={i}><strong>{format(sums.total)}</strong></td>)}
+            </tr>
+          </tfoot>
         </table>
       </div>
 

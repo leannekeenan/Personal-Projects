@@ -6,7 +6,7 @@ const activities = ['Patrol', 'Meeting', 'Event', 'Training', 'Break', 'Lunch'];
 function totals(entries, from, now) {
   const sums = {};
   entries.forEach((entry, i) => {
-    const activity = entry.activity === 'Start Shift' ? 'Patrol' : entry.activity;
+    const activity = entry.activity === 'Start Shift' ? `Start Shift (${entry.campus})` : entry.activity;
     const start = Math.max(new Date(entry.at).getTime(), from.getTime());
     const end = entries[i + 1] ? new Date(entries[i + 1].at).getTime() : now.getTime();
     if (end > start) sums[activity] = (sums[activity] ?? 0) + (end - start);
@@ -39,6 +39,9 @@ export default function Hours() {
 
   if (!columns) return <main><p>Loading...</p></main>;
 
+  const startRows = [...new Set(columns.flatMap((sums) => Object.keys(sums)))]
+    .filter((key) => key.startsWith('Start Shift'));
+
   return (
     <main>
       <h1>My Hours</h1>
@@ -47,7 +50,7 @@ export default function Hours() {
           <tr><th>Activity</th><th>Today</th><th>Week</th><th>Month</th></tr>
         </thead>
         <tbody>
-          {activities.map((a) => (
+          {[...startRows, ...activities].map((a) => (
             <tr key={a}>
               <th scope="row">{a}</th>
               {columns.map((sums, i) => <td key={i}>{format(sums[a])}</td>)}

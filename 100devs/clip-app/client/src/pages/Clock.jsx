@@ -67,7 +67,7 @@ export default function Clock() {
         </select>
       </label>
       <div className="grid">
-        <button className="wide" disabled={!off} onClick={() => record('Patrol')}>Start shift</button>
+        <button className="wide" disabled={!off} onClick={() => record('Start Shift')}>Start shift</button>
         {activities.map((a) => (
           <button
             key={a}
@@ -78,31 +78,31 @@ export default function Clock() {
             {a}
           </button>
         ))}
-        <button className="wide" disabled={!off} onClick={() => record('Start Shift')}>Start shift</button>
+        <button className="wide" disabled={off} onClick={() => record('Off')}>End shift</button>
       </div>
       <p role="alert">{message}</p>
       <h2>Attendance Record</h2>
       <div className="table-scroll" tabIndex={0}>
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Time</th>
-            <th>Activity</th>
-            <th>Campus</th>
-          </tr>
-        </thead>
-        <tbody>
-          {today.map((entry) => (
-            <tr key={entry._id}>
-              <td>{new Date(entry.at).toLocaleDateString()}</td>
-              <td>{new Date(entry.at).toLocaleTimeString()}</td>
-              <td>{entry.activity === 'Off' ? 'End shift' : entry.activity}</td>
-              <td>{entry.campus}</td>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Activity</th>
+              <th>Campus</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {today.map((entry) => (
+              <tr key={entry._id}>
+                <td>{new Date(entry.at).toLocaleDateString()}</td>
+                <td>{new Date(entry.at).toLocaleTimeString()}</td>
+                <td>{entry.activity === 'Off' ? 'End shift' : entry.activity}</td>
+                <td>{entry.campus}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
       <button className="secondary" onClick={logOut}>Log out</button>
     </main>

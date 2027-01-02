@@ -103,3 +103,15 @@ button:disabled {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+@media print {
+  .no-print { display: none; }
+  .table-scroll { max-height: none; overflow: visible; }
+  .table-scroll th { position: static; }
+}
+
+main header {
+  display: block;
+  background: none;
+  padding: 0;
+}

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
+import TimesheetHeader from './TimesheetHeader.jsx';
 
 const activities = ['Patrol', 'Meeting', 'Event', 'Training', 'Break', 'Lunch'];
 const SECOND_LUNCH_PAID_AFTER = 10 * 60 * 60 * 1000; // 10 hours
@@ -143,7 +144,7 @@ export default function Hours() {
         </table>
       </div>
 
-      <p><Link to="/clock">Back to Clock</Link></p>
+      <p className="no-print"><Link to="/clock">Back to Clock</Link></p>
     </main>
   );
 }

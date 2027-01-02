@@ -55,7 +55,7 @@ app.post('/api/login', async (req, res) => {
     secure: process.env.NODE_ENV === 'production',
     maxAge: 12 * 60 * 60 * 1000,
   });
-  res.json({ firstName: user.firstName });
+  res.json({ firstName: user.firstName, lastName: user.lastName, employeeId: user.employeeId });
 });
 
 app.post('/api/logout', (req, res) => {

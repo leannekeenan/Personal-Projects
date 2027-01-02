@@ -72,7 +72,7 @@ export default function Clock() {
           <button
             key={a}
             className="secondary"
-            disabled={current === a }
+            disabled={off || current === a}
             onClick={() => record(a)}
           >
             {a}

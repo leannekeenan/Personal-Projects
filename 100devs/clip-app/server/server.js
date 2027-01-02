@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import cookieParser from 'cookie-parser';
 import User from './models/User.js';
+import Entry from './models/Entry.js';
 
 const app = express();
 app.use(express.json());
@@ -69,6 +70,35 @@ app.get('/api/me', async (req, res) => {
     res.json({ firstName: user.firstName });
   } catch {
     res.status(401).json({ error: 'Please log in.' });
+  }
+});
+
+function requireUser(req, res, next) {
+  try {
+    req.userId = jwt.verify(req.cookies.token, process.env.JWT_SECRET).id;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Please log in.' });
+  }
+}
+
+app.get('/api/entries', requireUser, async (req, res) => {
+  const since = new Date(req.query.since);
+  if (Number.isNaN(since.getTime())) return res.status(400).json({ error: 'Bad date.' });
+
+  const latest = await Entry.findOne({ user: req.userId }).sort({ at: -1 });
+  const today = await Entry.find({ user: req.userId, at: { $gte: since } }).sort({ at: -1 });
+  res.json({ current: latest?.activity ?? 'Off', today });
+});
+
+app.post('/api/entries', requireUser, async (req, res) => {
+  const { activity, campus } = req.body ?? {};
+  try {
+    await Entry.create({ user: req.userId, activity, campus });
+    res.status(201).json({ message: 'Saved.' });
+  } catch (error) {
+    console.error(error);
+    res.status(400).json({ error: 'Could not save that entry.' });
   }
 });
 

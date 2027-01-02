@@ -5,7 +5,7 @@ const entrySchema = new mongoose.Schema({
   activity: {
     type: String,
     required: true,
-    enum: ['Patrol', 'Meeting', 'Event', 'Training', 'Break', 'Lunch', 'Off'],
+    enum: ['Start Shift', 'Patrol', 'Meeting', 'Event', 'Training', 'Break', 'Lunch', 'Off'],
   },
   campus: { type: String, required: true },
   at: { type: Date, default: Date.now },

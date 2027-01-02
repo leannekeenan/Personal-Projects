@@ -59,7 +59,7 @@ export default function Clock() {
   return (
     <main>
       <h1>Hi, {name}</h1>
-      <p>Current status: <strong>{off ? 'Off shift' : current}</strong></p>
+      <p>Current status: <strong>{off ? 'Off Shift' : current}</strong></p>
       <label>
         Campus
         <select value={campus} onChange={(e) => setCampus(e.target.value)}>
@@ -78,7 +78,7 @@ export default function Clock() {
             {a}
           </button>
         ))}
-        <button className="wide" disabled={off} onClick={() => record('Off')}>End shift</button>
+        <button className="wide" disabled={!off} onClick={() => record('Start Shift')}>Start shift</button>
       </div>
       <p role="alert">{message}</p>
       <h2>Attendance Record</h2>
@@ -97,7 +97,7 @@ export default function Clock() {
             <tr key={entry._id}>
               <td>{new Date(entry.at).toLocaleDateString()}</td>
               <td>{new Date(entry.at).toLocaleTimeString()}</td>
-              <td>{entry.activity === 'Off' ? 'Ended shift' : entry.activity}</td>
+              <td>{entry.activity === 'Off' ? 'End shift' : entry.activity}</td>
               <td>{entry.campus}</td>
             </tr>
           ))}

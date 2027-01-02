@@ -8,7 +8,6 @@ export default function Clock() {
   const [name, setName] = useState('');
   const [campus, setCampus] = useState(campuses[0]);
   const [current, setCurrent] = useState('Off');
-  const [selected, setSelected] = useState('Patrol');
   const [today, setToday] = useState([]);
   const [message, setMessage] = useState('');
   const navigate = useNavigate();
@@ -56,7 +55,6 @@ export default function Clock() {
   if (!name) return <main><p>Loading...</p></main>;
 
   const off = current === 'Off';
-  const active = off ? selected : current;
 
   return (
     <main>
@@ -69,17 +67,13 @@ export default function Clock() {
         </select>
       </label>
       <div className="grid">
-        <button className="wide" disabled={!off} onClick={() => record(selected)}>Start shift</button>
+        <button className="wide" disabled={!off} onClick={() => record('Patrol')}>Start shift</button>
         {activities.map((a) => (
           <button
             key={a}
             className="secondary"
-            aria-pressed={active === a}
-            disabled={off && (a === 'Break' || a === 'Lunch')}
-            onClick={() => {
-              if (off) setSelected(a);
-              else if (current !== a) record(a);
-            }}
+            disabled={current === a || (off && (a === 'Break' || a === 'Lunch'))}
+            onClick={() => record(a)}
           >
             {a}
           </button>

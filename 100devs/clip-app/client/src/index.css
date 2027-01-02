@@ -78,6 +78,12 @@ article { text-align: center; padding: 1rem 0; }
 article img { width: 6rem; height: auto; }
 footer { text-align: center; padding: 1rem; }
 
-.secondary[aria-pressed="true"] {
+@media (hover: hover) {
+  .secondary:hover:not(:disabled) {
+    background: var(--yellow);
+  }
+}
+
+.secondary:active:not(:disabled) {
   background: var(--yellow);
 }
